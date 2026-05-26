@@ -1,0 +1,5 @@
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff !important; color: #111827 !important; }
+  .invoice-paper { box-shadow: none !important; border: 0 !important; }
+}

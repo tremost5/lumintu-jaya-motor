@@ -1,0 +1,9 @@
+/uploads/logo/*
+/uploads/customers/*
+/uploads/service/*
+!/uploads/logo/.gitkeep
+!/uploads/customers/.gitkeep
+!/uploads/service/.gitkeep
+.env
+.DS_Store
+Thumbs.db
