@@ -3,3 +3,7 @@
   body { background: #fff !important; color: #111827 !important; }
   .invoice-paper { box-shadow: none !important; border: 0 !important; }
 }
+
+html { scroll-behavior: smooth; }
+input, select, textarea { color-scheme: dark; }
+.premium-locked { min-height: 520px; }

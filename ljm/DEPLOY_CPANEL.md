@@ -28,7 +28,7 @@ public_html/ljm/database/002_seed.sql
 
 1. Buka cPanel.
 2. Buka phpMyAdmin.
-3. Pilih database `dscx7887_ljm`.
+3. Pilih database `dscx7887_lumintu_jaya_motor`.
 4. Import `database/001_schema.sql`.
 5. Import `database/002_seed.sql`.
 
@@ -45,9 +45,9 @@ Pastikan isinya:
 ```php
 define('DB_HOST', 'localhost');
 define('DB_PORT', '3306');
-define('DB_NAME', 'dscx7887_ljm');
-define('DB_USER', 'dscx7887_ljm');
-define('DB_PASSWORD', 'U?CW=&5Veslhpd;A');
+define('DB_NAME', 'dscx7887_lumintu_jaya_motor');
+define('DB_USER', 'dscx7887_lumintujaya');
+define('DB_PASSWORD', '6GP*l}a=#-;pKk}a');
 ```
 
 ## 4. Selesai
@@ -66,3 +66,11 @@ Password: password123
 ```
 
 Tidak perlu terminal, npm, NodeJS, build, atau setup API.
+
+## 5. Aktivasi Premium
+
+1. Login sebagai owner.
+2. Buka menu `Aktivasi Premium`.
+3. Kirim Domain dan Device ID ke developer.
+4. Developer generate key dari `Admin Premium Manager`.
+5. Masukkan Activation Code di halaman owner.

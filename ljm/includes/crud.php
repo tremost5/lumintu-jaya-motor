@@ -49,11 +49,18 @@ function run_crud(string $title, string $table, array $fields, array $columns, a
 
             $id = (int) ($_POST[$primary] ?? 0);
             if ($id > 0) {
+                if (!$data) {
+                    flash_set('info', 'Tidak ada perubahan data yang disimpan.');
+                    redirect_to($currentPath);
+                }
                 $sets = implode(',', array_map(fn($key) => "{$key}=?", array_keys($data)));
                 db()->prepare("UPDATE {$table} SET {$sets} WHERE {$primary}=?")->execute([...array_values($data), $id]);
                 log_activity('update', $table, "{$title} #{$id} diperbarui");
                 flash_set('success', 'Data berhasil diperbarui.');
             } else {
+                if (!$data) {
+                    throw new RuntimeException('Tidak ada data untuk disimpan.');
+                }
                 $cols = implode(',', array_keys($data));
                 $marks = implode(',', array_fill(0, count($data), '?'));
                 db()->prepare("INSERT INTO {$table} ({$cols}) VALUES ({$marks})")->execute(array_values($data));
@@ -81,6 +88,7 @@ function run_crud(string $title, string $table, array $fields, array $columns, a
         $rows = $stmt->fetchAll();
     } catch (Throwable $e) {
         $rows = [];
+        log_error($e, "CRUD: {$table}");
         flash_set('error', $e->getMessage());
     }
 

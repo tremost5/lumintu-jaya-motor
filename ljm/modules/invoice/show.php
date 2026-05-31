@@ -16,7 +16,7 @@ $order = $stmt->fetch();
 if (!$order) {
     redirect_to('modules/orders/index.php');
 }
-$itemsStmt = db()->prepare('SELECT * FROM service_order_items WHERE service_order_id=?');
+$itemsStmt = db()->prepare('SELECT item_type, item_name, qty, price, subtotal FROM service_order_items WHERE service_order_id=? ORDER BY id');
 $itemsStmt->execute([$id]);
 $items = $itemsStmt->fetchAll();
 require_once __DIR__ . '/../../includes/page_start.php';
@@ -44,8 +44,8 @@ require_once __DIR__ . '/../../includes/page_start.php';
     <div class="text-xs">
         <?php foreach ($items as $item): ?>
             <div class="mb-2">
-                <p class="font-semibold"><?= e($item['name']) ?></p>
-                <div class="flex justify-between"><span><?= e((string) $item['quantity']) ?> x <?= rupiah($item['price']) ?></span><span><?= rupiah($item['subtotal']) ?></span></div>
+                <p class="font-semibold"><?= e($item['item_name']) ?></p>
+                <div class="flex justify-between"><span><?= e((string) $item['qty']) ?> x <?= rupiah($item['price']) ?></span><span><?= rupiah($item['subtotal']) ?></span></div>
             </div>
         <?php endforeach; ?>
     </div>

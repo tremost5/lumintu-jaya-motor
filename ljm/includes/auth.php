@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/app.php';
+require_once __DIR__ . '/helpers.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_name('LJMSESSID');
@@ -11,6 +12,30 @@ if (session_status() === PHP_SESSION_NONE) {
 
 function current_user(): ?array
 {
+    if (!isset($_SESSION['user']) && isset($_COOKIE['ljm_remember'])) {
+        $userId = (int) $_COOKIE['ljm_remember'];
+        if ($userId > 0) {
+            try {
+                $stmt = db()->prepare('SELECT id, full_name, email, phone, role, photo FROM users WHERE id = ? AND is_active = 1 LIMIT 1');
+                $stmt->execute([$userId]);
+                $user = $stmt->fetch();
+                if ($user) {
+                    $_SESSION['user'] = [
+                        'id' => (int) $user['id'],
+                        'full_name' => $user['full_name'],
+                        'email' => $user['email'],
+                        'phone' => $user['phone'] ?? '',
+                        'role' => $user['role'],
+                        'photo' => $user['photo'] ?? '',
+                    ];
+                }
+            } catch (Throwable $e) {
+                log_error($e, 'auth_current_user');
+                return null;
+            }
+        }
+    }
+
     return $_SESSION['user'] ?? null;
 }
 

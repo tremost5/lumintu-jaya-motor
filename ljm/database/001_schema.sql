@@ -1,6 +1,3 @@
-CREATE DATABASE IF NOT EXISTS dscx7887_ljm CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE dscx7887_ljm;
-
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS activity_logs;
 DROP TABLE IF EXISTS invoices;
@@ -13,6 +10,7 @@ DROP TABLE IF EXISTS suppliers;
 DROP TABLE IF EXISTS customers;
 DROP TABLE IF EXISTS technicians;
 DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS licenses;
 DROP TABLE IF EXISTS settings;
 SET FOREIGN_KEY_CHECKS = 1;
 
@@ -128,9 +126,8 @@ CREATE TABLE IF NOT EXISTS service_order_items (
   id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   service_order_id BIGINT UNSIGNED NOT NULL,
   item_type ENUM('product','service') NOT NULL,
-  reference_id BIGINT UNSIGNED,
-  name VARCHAR(140) NOT NULL,
-  quantity INT NOT NULL DEFAULT 1,
+  item_name VARCHAR(140) NOT NULL,
+  qty INT NOT NULL DEFAULT 1,
   price DECIMAL(14,2) NOT NULL DEFAULT 0,
   subtotal DECIMAL(14,2) NOT NULL DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -164,4 +161,15 @@ CREATE TABLE IF NOT EXISTS activity_logs (
   description TEXT,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT fk_activity_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS licenses (
+  id BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+  domain_name VARCHAR(160) NOT NULL,
+  activation_key VARCHAR(80) NOT NULL,
+  license_type ENUM('lite','premium') NOT NULL DEFAULT 'lite',
+  expired_at DATETIME NULL,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_license_domain (domain_name, is_active)
 );

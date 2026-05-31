@@ -49,6 +49,17 @@ require_once __DIR__ . '/includes/page_start.php';
     <?php endforeach; ?>
 </section>
 
+<section class="mt-5 overflow-hidden rounded-2xl border border-yellow-400/20 bg-gradient-to-r from-yellow-500/10 via-red-600/10 to-zinc-950 p-5">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <p class="text-sm font-black uppercase tracking-wider text-yellow-200">Premium Version</p>
+            <h2 class="mt-1 text-xl font-black text-white">Naikkan omzet bengkel dengan reminder dan broadcast otomatis</h2>
+            <p class="mt-2 text-sm text-zinc-400">WhatsApp Marketing, Auto Reminder, AI Analytics, Multi Cabang, Cloud Backup, Absensi Teknisi, dan Customer App.</p>
+        </div>
+        <a href="<?= e(premium_upgrade_url()) ?>" target="_blank" rel="noreferrer" class="rounded-lg bg-red-600 px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-red-500">Upgrade Premium</a>
+    </div>
+</section>
+
 <section class="mt-5 grid gap-5 xl:grid-cols-[1.4fr_1fr]">
     <div class="rounded-lg border border-white/10 bg-white/[0.04] p-4">
         <h2 class="mb-4 font-semibold text-white">Grafik Omzet</h2>

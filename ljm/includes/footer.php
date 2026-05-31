@@ -6,5 +6,6 @@
     </main>
 </div>
 <script src="<?= url_path('assets/js/app.js') ?>"></script>
+<script src="<?= url_path('assets/js/pwa.js') ?>"></script>
 </body>
 </html>
